@@ -68,6 +68,11 @@ code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); p
 nav.links { display: flex; gap: .2rem .9rem; flex-wrap: wrap; font-size: .9rem; }
 nav.links a { color: var(--muted); text-decoration: none; padding: .15rem 0; border-bottom: 2px solid transparent; }
 nav.links a:hover { color: var(--ink); border-color: var(--accent); }
+.themebtn { font: inherit; font-size: .88rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
+.themebtn:hover { background: var(--accent-soft); }
+.themebtn .ti { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.themebtn .ar { margin-inline-start: 0; }
+[data-lang="both"] .themebtn .en + .ar::before { content: " | "; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .seg button .ar { margin-inline-start: .35rem; }
 .seg button { font: inherit; font-size: .88rem; padding: .3rem .8rem; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
@@ -176,6 +181,7 @@ footer { color: var(--muted); font-size: .88rem; margin-top: 3rem; display: grid
     <a href="#nb1">1</a><a href="#nb2">2</a><a href="#nb3">3</a><a href="#nb4">4</a><a href="#nb5">5</a>
     <a href="#glossary"><span class="en">Glossary</span><span class="ar" lang="ar">المصطلحات</span></a>
   </nav>
+  <button type="button" id="themeBtn" class="themebtn" aria-label="Switch light or dark mode"><span class="ti" aria-hidden="true"></span><span class="en">Theme</span><span class="ar" lang="ar">المظهر</span></button>
   <div class="seg" role="group" aria-label="Language / اللغة">
     <button type="button" data-set="en" aria-pressed="false">English</button>
     <button type="button" data-set="ar" aria-pressed="false" lang="ar">العربية</button>
@@ -1240,6 +1246,15 @@ The GP rule is about equal to the hand-written "longest queue first" rule (0.13 
 <script>
 const D = {"chart": {"avg_wait": {"low": {"fixed_time": 37.72, "ga_fixed": 19.73, "gp_rule": 12.4, "longest_queue": 12.68, "sumo_actuated": 14.44}, "medium": {"fixed_time": 39.84, "ga_fixed": 21.54, "gp_rule": 14.77, "longest_queue": 14.97, "sumo_actuated": 17.21}, "high": {"fixed_time": 47.34, "ga_fixed": 26.18, "gp_rule": 18.84, "longest_queue": 18.82, "sumo_actuated": 25.03}, "unbalanced": {"fixed_time": 102.15, "ga_fixed": 41.89, "gp_rule": 13.2, "longest_queue": 13.22, "sumo_actuated": 17.62}, "rush_hour": {"fixed_time": 45.3, "ga_fixed": 24.05, "gp_rule": 16.82, "longest_queue": 17.0, "sumo_actuated": 21.42}}, "avg_queue": {"low": {"fixed_time": 12.47, "ga_fixed": 6.52, "gp_rule": 4.1, "longest_queue": 4.19, "sumo_actuated": 4.77}, "medium": {"fixed_time": 26.48, "ga_fixed": 14.3, "gp_rule": 9.8, "longest_queue": 9.94, "sumo_actuated": 11.42}, "high": {"fixed_time": 44.38, "ga_fixed": 24.52, "gp_rule": 17.63, "longest_queue": 17.61, "sumo_actuated": 23.44}, "unbalanced": {"fixed_time": 64.44, "ga_fixed": 29.04, "gp_rule": 9.12, "longest_queue": 9.14, "sumo_actuated": 12.19}, "rush_hour": {"fixed_time": 28.42, "ga_fixed": 15.07, "gp_rule": 10.53, "longest_queue": 10.64, "sumo_actuated": 13.42}}, "avg_travel_time": {"low": {"fixed_time": 90.8, "ga_fixed": 71.92, "gp_rule": 64.47, "longest_queue": 64.64, "sumo_actuated": 66.62}, "medium": {"fixed_time": 94.18, "ga_fixed": 74.62, "gp_rule": 67.6, "longest_queue": 67.68, "sumo_actuated": 70.1}, "high": {"fixed_time": 103.63, "ga_fixed": 80.61, "gp_rule": 73.04, "longest_queue": 72.73, "sumo_actuated": 78.97}, "unbalanced": {"fixed_time": 164.65, "ga_fixed": 98.97, "gp_rule": 66.37, "longest_queue": 66.13, "sumo_actuated": 70.79}, "rush_hour": {"fixed_time": 100.59, "ga_fixed": 77.72, "gp_rule": 70.28, "longest_queue": 70.36, "sumo_actuated": 74.88}}}, "ctrl": ["fixed_time", "ga_fixed", "gp_rule", "longest_queue", "sumo_actuated"], "scen": ["low", "medium", "high", "unbalanced", "rush_hour"], "ctrlLabel": {"fixed_time": ["Fixed light (baseline)", "الإشارة الثابتة (المرجع)", "Fixed"], "ga_fixed": ["GA plan", "خطة الخوارزمية الجينية", "GA"], "gp_rule": ["GP rule", "قاعدة البرمجة الجينية", "GP"], "longest_queue": ["Longest queue first (hand-written)", "الأطول طابوراً أولاً (يدوية)", "Queue"], "sumo_actuated": ["SUMO actuated (built-in)", "تحكم SUMO المتكيف (مدمج)", "SUMO"]}, "scenLabel": {"low": ["Low", "منخفض"], "medium": ["Medium", "متوسط"], "high": ["High", "عالٍ"], "unbalanced": ["Unbalanced", "غير متوازن"], "rush_hour": ["Rush hour", "ساعة الذروة"]}, "metricLabel": {"avg_wait": ["Waiting time (s per vehicle)", "وقت الانتظار (ثانية لكل مركبة)"], "avg_queue": ["Queue (stopped vehicles)", "الطابور (مركبات متوقفة)"], "avg_travel_time": ["Travel time (s)", "وقت الرحلة (ثانية)"]}};
 const root = document.documentElement;
+
+/* ---- theme switch: remembers the choice, otherwise follows the system ---- */
+const mq = matchMedia('(prefers-color-scheme: dark)');
+function isDark() { const t = root.dataset.theme; return t ? t === 'dark' : mq.matches; }
+(function () { let t = null; try { t = localStorage.getItem('theme'); } catch (e) {} if (t === 'light' || t === 'dark') root.dataset.theme = t; })();
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {}
+});
 
 /* ---- language switch ---- */
 function setLang(l) {
