@@ -1,3 +1,4 @@
 # The explanation page is documentation, not the project's code: keep it out of GitHub's language bar
 site/** linguist-documentation
+site/** linguist-vendored
 site/index.html linguist-generated
