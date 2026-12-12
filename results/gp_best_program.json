@@ -1,0 +1,112 @@
+{
+  "best_program": "add(queue, wait)",
+  "best_program_readable": "(queue + wait)",
+  "size": 3,
+  "depth": 1,
+  "train_traffic_cost": 22.236696995760642,
+  "train_fitness": 22.29669699576064,
+  "hall_of_fame": [
+    {
+      "program": "add(queue, wait)",
+      "readable": "(queue + wait)",
+      "fitness": 22.29669699576064
+    },
+    {
+      "program": "add(wait, queue)",
+      "readable": "(wait + queue)",
+      "fitness": 22.29669699576064
+    },
+    {
+      "program": "add(wait, min(queue, tsg))",
+      "readable": "(wait + min(queue, tsg))",
+      "fitness": 22.336696995760644
+    },
+    {
+      "program": "add(if_gt(wait, count, green, wait), queue)",
+      "readable": "((green if wait > count else wait) + queue)",
+      "fitness": 22.376696995760643
+    },
+    {
+      "program": "add(wait, add(queue, pdiv(wait, tsg)))",
+      "readable": "(wait + (queue + (wait / tsg)))",
+      "fitness": 22.427786401874986
+    },
+    {
+      "program": "sub(sub(add(queue, queue), green), pdiv(neg(1.3), count))",
+      "readable": "(((queue + queue) - green) - (-1.3 / count))",
+      "fitness": 22.4281397738227
+    },
+    {
+      "program": "add(is_cur, queue)",
+      "readable": "(is_cur + queue)",
+      "fitness": 22.516626306197047
+    },
+    {
+      "program": "add(neg(neg(is_cur)), queue)",
+      "readable": "(--is_cur + queue)",
+      "fitness": 22.55662630619705
+    },
+    {
+      "program": "sub(queue, pdiv(min(count, queue), pdiv(-4.7, wait)))",
+      "readable": "(queue - (min(count, queue) / (-4.7 / wait)))",
+      "fitness": 22.571051431049685
+    },
+    {
+      "program": "sub(queue, pdiv(wait, pdiv(-4.7, wait)))",
+      "readable": "(queue - (wait / (-4.7 / wait)))",
+      "fitness": 22.68210492789497
+    }
+  ],
+  "gp_params": {
+    "pop_size": 30,
+    "generations": 12,
+    "tournament_k": 3,
+    "cx_prob": 0.7,
+    "mut_prob": 0.2,
+    "max_depth": 6,
+    "init_depth": [
+      1,
+      3
+    ],
+    "parsimony": 0.02,
+    "elite": 2,
+    "seed_programs": [
+      "queue"
+    ],
+    "train_scenarios": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "train_seeds": [
+      1
+    ],
+    "seed": 42
+  },
+  "terminals": {
+    "queue": "stopped vehicles on the phase's lanes",
+    "wait": "total waiting time of vehicles on the phase's lanes (minutes)",
+    "count": "vehicles on the phase's lanes (moving or stopped)",
+    "tsg": "seconds since this phase was last green (0 for the current phase)",
+    "green": "seconds the current green has lasted (0 for other phases)",
+    "is_cur": "1 if this phase is green now, else 0"
+  },
+  "functions": {
+    "add": "a + b",
+    "sub": "a - b",
+    "mul": "a * b",
+    "pdiv": "a / b (protected)",
+    "max": "max(a, b)",
+    "min": "min(a, b)",
+    "neg": "-a",
+    "if_gt": "c if a > b else d"
+  },
+  "decision_interval_s": 5,
+  "computational_cost": {
+    "fitness evaluations (unique programs simulated)": 134,
+    "SUMO simulations": 402,
+    "simulated hours": 402.0,
+    "wall-clock time (min)": 18.8,
+    "parallel workers": 7
+  }
+}

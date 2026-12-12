@@ -1,0 +1,197 @@
+{
+  "scale": 0.549717057396928,
+  "level_borders": [
+    1800.0,
+    2900.0
+  ],
+  "plans": {
+    "low": [
+      12,
+      10,
+      10,
+      10
+    ],
+    "medium": [
+      13,
+      10,
+      15,
+      10
+    ],
+    "high": [
+      26,
+      18,
+      26,
+      18
+    ]
+  },
+  "best_single_model": "Random Forest",
+  "weighted_voting_weights": {
+    "Ridge": 0.23863148533369302,
+    "k-NN": 0.13912711125819097,
+    "Random Forest": 0.3160166784797887,
+    "XGBoost": 0.3062247249283273
+  },
+  "stacking_weights": {
+    "Ridge": 0.1342976082451606,
+    "k-NN": 0.0,
+    "Random Forest": 0.5556062068635916,
+    "XGBoost": 0.310754406465171
+  },
+  "stacking_intercept": -7.559818735714998,
+  "test_results": {
+    "Naive: same as now": {
+      "MAE": 589.5458907289893,
+      "RMSE": 813.9276821588963,
+      "R2": 0.8288435701836857
+    },
+    "Naive: same as last week": {
+      "MAE": 340.04194397152145,
+      "RMSE": 649.252548110028,
+      "R2": 0.8910947275758505
+    },
+    "Ridge": {
+      "MAE": 170.7813647019087,
+      "RMSE": 261.2106748899004,
+      "R2": 0.9823719845397824
+    },
+    "k-NN": {
+      "MAE": 196.43195873983498,
+      "RMSE": 309.29091963146203,
+      "R2": 0.9752852671741985
+    },
+    "Random Forest": {
+      "MAE": 141.9297322395914,
+      "RMSE": 221.3029201972325,
+      "R2": 0.9873469311976797
+    },
+    "XGBoost": {
+      "MAE": 140.09965662505306,
+      "RMSE": 217.78041905845888,
+      "R2": 0.9877465258621665
+    },
+    "Ensemble: voting": {
+      "MAE": 147.79631979104738,
+      "RMSE": 229.72315943124636,
+      "R2": 0.9863657535053224
+    },
+    "Ensemble: weighted voting": {
+      "MAE": 143.8166078509788,
+      "RMSE": 223.25599565789008,
+      "R2": 0.987122610199796
+    },
+    "Ensemble: stacking": {
+      "MAE": 139.96092084755705,
+      "RMSE": 217.8814290606476,
+      "R2": 0.9877351565159903
+    }
+  },
+  "ensemble_vs_single": [
+    {
+      "ensemble": "Ensemble: voting",
+      "compared with": "Ridge",
+      "RMSE difference": -31.48751545865406,
+      "95% low": -38.370671689164276,
+      "95% high": -25.093824386350967,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: voting",
+      "compared with": "k-NN",
+      "RMSE difference": -79.56776020021567,
+      "95% low": -101.16833189435759,
+      "95% high": -61.17803694494164,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: voting",
+      "compared with": "Random Forest",
+      "RMSE difference": 8.420239234013849,
+      "95% low": 3.6993309679206354,
+      "95% high": 14.489500725291842,
+      "verdict": "ensemble worse"
+    },
+    {
+      "ensemble": "Ensemble: voting",
+      "compared with": "XGBoost",
+      "RMSE difference": 11.942740372787483,
+      "95% low": 5.513635152525373,
+      "95% high": 19.80969032480793,
+      "verdict": "ensemble worse"
+    },
+    {
+      "ensemble": "Ensemble: weighted voting",
+      "compared with": "Ridge",
+      "RMSE difference": -37.954679232010335,
+      "95% low": -44.6977524242193,
+      "95% high": -32.05819745389442,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: weighted voting",
+      "compared with": "k-NN",
+      "RMSE difference": -86.03492397357195,
+      "95% low": -110.55178305611052,
+      "95% high": -65.30054653705368,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: weighted voting",
+      "compared with": "Random Forest",
+      "RMSE difference": 1.9530754606575726,
+      "95% low": -0.5833994235660462,
+      "95% high": 5.125971605040242,
+      "verdict": "no clear difference"
+    },
+    {
+      "ensemble": "Ensemble: weighted voting",
+      "compared with": "XGBoost",
+      "RMSE difference": 5.475576599431207,
+      "95% low": 1.342288175521096,
+      "95% high": 10.478107549544962,
+      "verdict": "ensemble worse"
+    },
+    {
+      "ensemble": "Ensemble: stacking",
+      "compared with": "Ridge",
+      "RMSE difference": -43.32924582925281,
+      "95% low": -51.542917377736025,
+      "95% high": -36.08973843070546,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: stacking",
+      "compared with": "k-NN",
+      "RMSE difference": -91.40949057081443,
+      "95% low": -118.87262204654935,
+      "95% high": -67.988177202887,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: stacking",
+      "compared with": "Random Forest",
+      "RMSE difference": -3.421491136584905,
+      "95% low": -4.763993900386636,
+      "95% high": -2.2004418643277446,
+      "verdict": "ensemble better"
+    },
+    {
+      "ensemble": "Ensemble: stacking",
+      "compared with": "XGBoost",
+      "RMSE difference": 0.10101000218872969,
+      "95% low": -1.805081925175584,
+      "95% high": 2.171290795324518,
+      "verdict": "no clear difference"
+    }
+  ],
+  "plan_accuracy_pct": {
+    "Naive: same as now": 81.3032038384151,
+    "Naive: same as last week": 88.0204302739514,
+    "Ridge": 93.96378269617706,
+    "k-NN": 93.05061136047051,
+    "Random Forest": 94.56740442655935,
+    "XGBoost": 94.75313418975391,
+    "Ensemble: voting": 94.41262962389723,
+    "Ensemble: weighted voting": 94.61383686735799,
+    "Ensemble: stacking": 94.69122426868906
+  }
+}

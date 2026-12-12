@@ -1,0 +1,85 @@
+{
+  "best_plan": [
+    20,
+    10,
+    24,
+    12
+  ],
+  "phases": [
+    "NS_through",
+    "NS_left",
+    "EW_through",
+    "EW_left"
+  ],
+  "train_cost": 31.147379680261356,
+  "baseline_train_cost": 60.407488838104314,
+  "ga_params": {
+    "pop_size": 20,
+    "generations": 15,
+    "tournament_k": 3,
+    "cx_prob": 0.7,
+    "mut_prob": 0.3,
+    "mut_sigma": 5.0,
+    "mut_indpb": 0.25,
+    "elite": 2,
+    "train_scenarios": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "train_seeds": [
+      1,
+      2
+    ],
+    "seed": 42
+  },
+  "fitness_weights": {
+    "W_QUEUE": 0.5,
+    "W_UNFINISHED": 50.0
+  },
+  "computational_cost": {
+    "fitness evaluations (unique plans simulated)": 86,
+    "SUMO simulations": 516,
+    "simulated hours": 516.0,
+    "wall-clock time (min)": 21.3,
+    "parallel workers": 7
+  },
+  "per_level_plans": {
+    "low": {
+      "plan": [
+        12,
+        10,
+        10,
+        10
+      ],
+      "train_cost": 18.893890572681418,
+      "evals": 45,
+      "sims": 90,
+      "minutes": 1.9
+    },
+    "medium": {
+      "plan": [
+        13,
+        10,
+        15,
+        10
+      ],
+      "train_cost": 25.28612761157474,
+      "evals": 44,
+      "sims": 88,
+      "minutes": 2.6
+    },
+    "high": {
+      "plan": [
+        26,
+        18,
+        26,
+        18
+      ],
+      "train_cost": 47.635392999593975,
+      "evals": 46,
+      "sims": 92,
+      "minutes": 3.7
+    }
+  }
+}
