@@ -1,0 +1,60 @@
+{
+  "names": [
+    "NS_through",
+    "NS_left",
+    "EW_through",
+    "EW_left"
+  ],
+  "green": [
+    "GGGrrrrrGGGrrrrr",
+    "rrrGrrrrrrrGrrrr",
+    "rrrrGGGrrrrrGGGr",
+    "rrrrrrrGrrrrrrrG"
+  ],
+  "yellow": [
+    "yyyrrrrryyyrrrrr",
+    "rrryrrrrrrryrrrr",
+    "rrrryyyrrrrryyyr",
+    "rrrrrrryrrrrrrry"
+  ],
+  "lanes": {
+    "NS_through": [
+      "n2c_0",
+      "n2c_1",
+      "s2c_0",
+      "s2c_1"
+    ],
+    "NS_left": [
+      "n2c_2",
+      "s2c_2"
+    ],
+    "EW_through": [
+      "e2c_0",
+      "e2c_1",
+      "w2c_0",
+      "w2c_1"
+    ],
+    "EW_left": [
+      "e2c_2",
+      "w2c_2"
+    ]
+  },
+  "link_phase": {
+    "0": "NS_through",
+    "1": "NS_through",
+    "2": "NS_through",
+    "3": "NS_left",
+    "4": "EW_through",
+    "5": "EW_through",
+    "6": "EW_through",
+    "7": "EW_left",
+    "8": "NS_through",
+    "9": "NS_through",
+    "10": "NS_through",
+    "11": "NS_left",
+    "12": "EW_through",
+    "13": "EW_through",
+    "14": "EW_through",
+    "15": "EW_left"
+  }
+}

@@ -1,0 +1,11 @@
+eclipse-sumo
+traci
+sumolib
+deap
+scikit-learn
+xgboost
+pandas
+numpy
+matplotlib
+jupyter
+ipykernel

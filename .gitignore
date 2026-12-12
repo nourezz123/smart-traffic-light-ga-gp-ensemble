@@ -1,0 +1,17 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+.vscode/
+
+# the course assignment brief belongs to the instructor
+Project ML.docx
+
+# generated on demand by Notebook 5 (one file per real hour)
+sumo/routes/real_*.rou.xml
+
+# scratch files
+_t*.py
+_tmp*
